@@ -19,6 +19,7 @@
 }
 
 body {
+  min-width: 320px;
   margin: 0;
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
@@ -26,8 +27,11 @@ body {
 }
 
 .popup {
-  width: 380px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
   padding: 16px;
+  margin: 0 auto;
 }
 
 .header {
@@ -87,7 +91,7 @@ button:focus {
 
 .actions {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: 1fr;
   gap: 8px;
   margin-top: 14px;
 }

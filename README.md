@@ -21,6 +21,7 @@ The extension extracts the article title and abstract from `https://new.rayyan.a
 - Saves provider, API key, model, and criteria in `chrome.storage.local`.
 - Extracts the current Rayyan article through a content script.
 - Displays one clear result with title, decision, and reason.
+- Opens as a pinned Chrome side panel on the right.
 - Does not auto-click Rayyan decisions.
 
 ## Default Models
@@ -32,12 +33,13 @@ The extension extracts the article title and abstract from `https://new.rayyan.a
 
 ```text
 rayyan-ai-screener/
-├── manifest.json
-├── popup.html
-├── popup.js
-├── content.js
-├── styles.css
-└── README.md
+|-- manifest.json
+|-- background.js
+|-- popup.html
+|-- popup.js
+|-- content.js
+|-- styles.css
+`-- README.md
 ```
 
 ## Installation
@@ -48,16 +50,17 @@ rayyan-ai-screener/
 4. Select the `rayyan-ai-screener` folder.
 5. Open `https://new.rayyan.ai/`.
 6. Open an article in Rayyan.
-7. Click the Rayyan AI Screener extension icon.
-8. Select the provider.
-9. Enter the API key.
-10. Click `Save settings`.
-11. Click `Analyze current article`.
+7. Pin the Rayyan AI Screener extension icon in the Chrome toolbar if needed.
+8. Click the Rayyan AI Screener extension icon to open the right side panel.
+9. Select the provider.
+10. Enter the API key.
+11. Click `Save settings`.
+12. Click `Analyze current article`.
 
 ## Usage
 
 1. Open an article in Rayyan.
-2. Open the extension popup.
+2. Open the extension side panel.
 3. Confirm the provider, model, and screening criteria.
 4. Click `Analyze current article`.
 5. Read the displayed result:
@@ -71,7 +74,7 @@ The extension uses:
 
 - `storage`: save settings locally.
 - `activeTab`: read the current active tab.
-- `scripting`: available for future extension actions if needed.
+- `sidePanel`: open the extension as a fixed right-side Chrome panel.
 
 Host permissions:
 
