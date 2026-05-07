@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Rayyan AI Screener",
+  "version": "1.0.0",
+  "description": "Analyze the current Rayyan article with Gemini or OpenAI using user-defined screening criteria.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Rayyan AI Screener"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://new.rayyan.ai/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://new.rayyan.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
